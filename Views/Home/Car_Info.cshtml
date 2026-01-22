@@ -1,0 +1,69 @@
+﻿@model Rento.Models.Car
+
+@if (Model == null)
+{
+    <div class="alert alert-danger">
+        <strong>Error:</strong> Car information could not be loaded. Please try again.
+    </div>
+}
+else
+{
+    <div style="font-family: Arial, sans-serif; background-color: white; margin: 0; padding: 0;">
+        <!-- Araba Görseli -->
+        <div style="width: 100%; height: 70vh; overflow: hidden; margin: 0;">
+            <img src="~/images/Cars/@Model.CImage" alt="@Model.Model" style="width: 100%; height: 100%; object-fit: cover;" />
+        </div>
+
+        <!-- Bilgiler -->
+        <div style="padding: 10px; text-align: left;">
+            <table style="width: 20%; border-collapse: collapse; margin: 0; padding: 0; border-spacing: 0;">
+                <tr>
+                    <td style="padding: 0; color: brown; text-align: left; width: 30%;"><strong>Maker:</strong></td>
+                    <td style="padding: 0; color: black; text-align: left;">@Model.Maker</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0; color: brown; text-align: left; width: 30%;"><strong>Model:</strong></td>
+                    <td style="padding: 0; color: black; text-align: left;">@Model.Model</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0; color: brown; text-align: left; width: 30%;"><strong>Year:</strong></td>
+                    <td style="padding: 0; color: black; text-align: left;">@Model.Year</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0; color: brown; text-align: left; width: 30%;"><strong>Type:</strong></td>
+                    <td style="padding: 0; color: black; text-align: left;">@Model.CType</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0; color: brown; text-align: left; width: 30%;"><strong>Price:</strong></td>
+                    <td style="padding: 0; color: black; text-align: left;">$@Model.Price per day</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0; color: brown; text-align: left; width: 30%;"><strong>Reserved:</strong></td>
+                    <td style="padding: 0; color: black; text-align: left;">
+                        @if (Model.CAvailable)
+                        {
+                            <span style="color: green; font-weight: bold;">No, Reserve it now</span>
+                        }
+                        else
+                        {
+                            <span style="color: red; font-weight: bold;">Yes, please try again later</span>
+                        }
+                    </td>
+                </tr>
+            </table>
+
+            @if (Model.CAvailable)
+            {
+                <a href="#" class="btn btn-warning" style="border-radius: 20px; display: inline-block; margin: 10px 0;">Reservation</a>
+            }
+
+            <br /><br />
+            <a href="/Home/Car_List" style="color: blue; text-decoration: none; margin-right: 20px;">
+                <strong>Back to List</strong>
+            </a>
+            <a href="/Home" style="color: blue; text-decoration: none;">
+                <strong>Back to Home</strong>
+            </a>
+        </div>
+    </div>
+}

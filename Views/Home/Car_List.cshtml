@@ -1,0 +1,39 @@
+﻿@model IEnumerable<Rento.Models.Car>
+
+<h1 style="text-align: left; color: blue;">Explore Our Fleet</h1>
+<div class="car-list" style="display: flex; flex-direction: column; background-color: white; border: 1px solid #ddd;">
+    @foreach (var car in Model)
+    {
+        <div class="car-item" style="display: flex; align-items: center; justify-content: space-between; padding: 10px; border-bottom: 1px solid #ddd; background-color: white;">
+            <!-- Sol Taraf: Yazılar -->
+            <div class="car-details" style="flex: 1; text-align: left;">
+                <h2 style="margin: 0; font-size: 18px; color: black; font-weight: bold;">@car.Maker @car.Model</h2>
+                <p style="margin: 5px 0; font-size: 14px; color: goldenrod; font-weight: bold;">@car.Year</p>
+                <p style="margin: 5px 0; font-size: 14px; color: @(car.CAvailable ? "green" : "red"); font-weight: bold;">
+                    @if (car.CAvailable)
+                    {
+                        <span>Car is Available</span>
+                    }
+                    else
+                    {
+                        <span>Car is not Available</span>
+                    }
+                </p>
+            </div>
+
+            <!-- Orta: Görsel -->
+            <div class="car-thumbnail" style="flex: 1; text-align: center;">
+                <img src="~/images/Cars/@car.CImage" alt="@car.Model" style="max-width: 100%; max-height: 150px; object-fit: cover;" />
+            </div>
+
+            <!-- Sağ Taraf: Buton -->
+            <div class="car-action" style="flex: 1; text-align: right;">
+                <a href="/Home/Car_Info/@car.ID"
+                   class="btn btn-warning"
+                   style="border-radius: 20px; padding: 10px 15px; font-size: 14px; background-color: orange; color: white; text-decoration: none;">
+                    Car Information
+                </a>
+            </div>
+        </div>
+    }
+</div>
